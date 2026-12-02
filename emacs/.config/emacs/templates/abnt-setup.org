@@ -1,0 +1,365 @@
+#+OPTIONS: html-style:nil html-postamble:nil html-validation-link:nil
+#+HTML_HEAD: <style type="text/css">
+#+HTML_HEAD: /* =============================================================================
+#+HTML_HEAD:  * abnt.css — Estilo de relatório técnico no padrão ABNT
+#+HTML_HEAD:  *
+#+HTML_HEAD:  * Baseado nas normas ABNT aplicáveis a relatórios técnicos:
+#+HTML_HEAD:  *   - NBR 14724 — apresentação de trabalhos (fonte, espaçamento, recuo)
+#+HTML_HEAD:  *   - NBR 6027 — sumário
+#+HTML_HEAD:  *   - NBR 6028 — resumo (quando aplicável)
+#+HTML_HEAD:  *   - NBR 15287 / 6022 — estrutura de relatórios
+#+HTML_HEAD:  *
+#+HTML_HEAD:  * Características:
+#+HTML_HEAD:  *   - fonte Arial 12pt; margens de 1 cm em todos os lados (ajuste de diagramação)
+#+HTML_HEAD:  *   - espaçamento 1,5 no corpo; simples em citações, notas, tabelas e legendas
+#+HTML_HEAD:  *   - recuo de parágrafo 1,25 cm; texto justificado
+#+HTML_HEAD:  *   - títulos sem cor (preto), alinhados à esquerda
+#+HTML_HEAD:  *   - sumário com título centralizado, sem negrito
+#+HTML_HEAD:  *   - paginação no canto superior direito
+#+HTML_HEAD:  *   - texto corrido entre seções (sem quebra forçada)
+#+HTML_HEAD:  *   - sem elementos decorativos coloridos
+#+HTML_HEAD:  * ============================================================================= */
+#+HTML_HEAD: 
+#+HTML_HEAD: :root {
+#+HTML_HEAD:   --abnt-fg: #000000;
+#+HTML_HEAD:   --abnt-line: #000000;
+#+HTML_HEAD:   --abnt-grayline: #999999;
+#+HTML_HEAD:   --abnt-code-bg: #F2F2F2;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* -----------------------------------------------------------------------------
+#+HTML_HEAD:  * Página e paginação (impressão)
+#+HTML_HEAD:  * Sem cabeçalho de instituição. Número da página no canto superior direito.
+#+HTML_HEAD:  * (O contador de página é reiniciado para que a 1ª folha não exiba número.)
+#+HTML_HEAD:  * ----------------------------------------------------------------------------- */
+#+HTML_HEAD: @page {
+#+HTML_HEAD:   size: A4 portrait;
+#+HTML_HEAD:   margin: 2cm 2cm 2cm 2cm;
+#+HTML_HEAD: 
+#+HTML_HEAD:   @top-right {
+#+HTML_HEAD:     content: counter(page);
+#+HTML_HEAD:     font-family: Arial, sans-serif;
+#+HTML_HEAD:     font-size: 10pt;
+#+HTML_HEAD:     color: #000000;
+#+HTML_HEAD:   }
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* A 1ª página (folha de capa/rosto) não exibe número. Nem todo navegador
+#+HTML_HEAD:    suporta :first no @page; quando suportado, o número não aparece na 1ª folha. */
+#+HTML_HEAD: @page :first {
+#+HTML_HEAD:   @top-right { content: ""; }
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* -----------------------------------------------------------------------------
+#+HTML_HEAD:  * Base
+#+HTML_HEAD:  * ----------------------------------------------------------------------------- */
+#+HTML_HEAD: html, body {
+#+HTML_HEAD:   font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+#+HTML_HEAD:   font-size: 12pt;
+#+HTML_HEAD:   line-height: 1.5;
+#+HTML_HEAD:   color: #000000;
+#+HTML_HEAD:   margin: 0;
+#+HTML_HEAD:   padding: 0;
+#+HTML_HEAD:   text-align: justify;
+#+HTML_HEAD:   box-sizing: border-box;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: *, *::before, *::after {
+#+HTML_HEAD:   box-sizing: border-box;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: #content, body > .content, main {
+#+HTML_HEAD:   max-width: 100%;
+#+HTML_HEAD:   margin: 0 auto;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* -----------------------------------------------------------------------------
+#+HTML_HEAD:  * Títulos (ABNT)
+#+HTML_HEAD:  * Preto, sem cor. Títulos de seção alinhados à esquerda; o nível 1 inicia nova
+#+HTML_HEAD:  * página. Títulos primários podem ser centralizados conforme a seção.
+#+HTML_HEAD:  * ----------------------------------------------------------------------------- */
+#+HTML_HEAD: 
+#+HTML_HEAD: /* Título do documento (capa) */
+#+HTML_HEAD: h1.title, h1 {
+#+HTML_HEAD:   color: #000000;
+#+HTML_HEAD:   font-size: 16pt;
+#+HTML_HEAD:   font-weight: bold;
+#+HTML_HEAD:   text-align: center;
+#+HTML_HEAD:   border: none;
+#+HTML_HEAD:   margin: 0 0 6pt 0;
+#+HTML_HEAD:   padding: 0;
+#+HTML_HEAD:   line-height: 1.5;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* Subtítulo (capa) */
+#+HTML_HEAD: .subtitle {
+#+HTML_HEAD:   display: block;
+#+HTML_HEAD:   color: #000000;
+#+HTML_HEAD:   font-size: 12pt;
+#+HTML_HEAD:   font-weight: normal;
+#+HTML_HEAD:   text-align: center;
+#+HTML_HEAD:   margin: 0 0 24pt 0;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* Seções de nível 1 */
+#+HTML_HEAD: h2 {
+#+HTML_HEAD:   color: #000000;
+#+HTML_HEAD:   font-size: 12pt;
+#+HTML_HEAD:   font-weight: bold;
+#+HTML_HEAD:   text-align: left;
+#+HTML_HEAD:   border: none;
+#+HTML_HEAD:   margin: 0 0 6pt 0;
+#+HTML_HEAD:   padding: 0;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* Subseções (nível 2) */
+#+HTML_HEAD: h3 {
+#+HTML_HEAD:   color: #000000;
+#+HTML_HEAD:   font-size: 12pt;
+#+HTML_HEAD:   font-weight: bold;
+#+HTML_HEAD:   text-align: left;
+#+HTML_HEAD:   margin: 12pt 0 6pt 0;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* Subsubseções (nível 3) */
+#+HTML_HEAD: h4 {
+#+HTML_HEAD:   color: #000000;
+#+HTML_HEAD:   font-size: 12pt;
+#+HTML_HEAD:   font-weight: normal;
+#+HTML_HEAD:   font-style: normal;
+#+HTML_HEAD:   text-align: left;
+#+HTML_HEAD:   margin: 12pt 0 6pt 0;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* -----------------------------------------------------------------------------
+#+HTML_HEAD:  * Parágrafos e listas
+#+HTML_HEAD:  * Recuo da 1ª linha de 1,25 cm; espaçamento 1,5; justificado.
+#+HTML_HEAD:  * ----------------------------------------------------------------------------- */
+#+HTML_HEAD: p {
+#+HTML_HEAD:   margin: 0 0 0 0;
+#+HTML_HEAD:   text-indent: 1.25cm;
+#+HTML_HEAD:   text-align: justify;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* Parágrafos que NÃO devem ter recuo (após título, legendas, referências) */
+#+HTML_HEAD: h1 + p, h2 + p, h3 + p, h4 + p,
+#+HTML_HEAD: figure p, figcaption, .figure-number {
+#+HTML_HEAD:   text-indent: 0;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: ul, ol {
+#+HTML_HEAD:   margin: 0 0 0 0;
+#+HTML_HEAD:   padding-left: 1.25cm;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: li {
+#+HTML_HEAD:   margin: 0;
+#+HTML_HEAD:   text-align: justify;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* -----------------------------------------------------------------------------
+#+HTML_HEAD:  * Seções: o texto corre continuamente (ABNT — sem quebra forçada entre
+#+HTML_HEAD:  * seções). A quebra de página, quando houver, é a natural do fluxo do texto.
+#+HTML_HEAD:  * ----------------------------------------------------------------------------- */
+#+HTML_HEAD: 
+#+HTML_HEAD: /* -----------------------------------------------------------------------------
+#+HTML_HEAD:  * Separadores e regras
+#+HTML_HEAD:  * ----------------------------------------------------------------------------- */
+#+HTML_HEAD: hr {
+#+HTML_HEAD:   border: none;
+#+HTML_HEAD:   border-top: 1px solid var(--abnt-grayline);
+#+HTML_HEAD:   margin: 12pt 0;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* -----------------------------------------------------------------------------
+#+HTML_HEAD:  * Código
+#+HTML_HEAD:  * ABNT não normatiza código; usa-se fonte monoespaçada simples, espaçamento
+#+HTML_HEAD:  * simples, com fundo neutro discreto.
+#+HTML_HEAD:  * ----------------------------------------------------------------------------- */
+#+HTML_HEAD: code, .verbatim, samp {
+#+HTML_HEAD:   font-family: "Courier New", "DejaVu Sans Mono", monospace;
+#+HTML_HEAD:   font-size: 10pt;
+#+HTML_HEAD:   background: var(--abnt-code-bg);
+#+HTML_HEAD:   padding: 0 2px;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: pre, pre.example, pre.src {
+#+HTML_HEAD:   background: var(--abnt-code-bg);
+#+HTML_HEAD:   color: #000000;
+#+HTML_HEAD:   padding: 8px 10px;
+#+HTML_HEAD:   font-family: "Courier New", "DejaVu Sans Mono", monospace;
+#+HTML_HEAD:   font-size: 9pt;
+#+HTML_HEAD:   line-height: 1.1;
+#+HTML_HEAD:   border: 1px solid var(--abnt-grayline);
+#+HTML_HEAD:   border-left: 3px solid #000000;
+#+HTML_HEAD:   margin: 8pt 0;
+#+HTML_HEAD:   box-sizing: border-box;
+#+HTML_HEAD:   max-width: 100%;
+#+HTML_HEAD:   width: 100%;
+#+HTML_HEAD:   white-space: pre-wrap;
+#+HTML_HEAD:   overflow-wrap: break-word;
+#+HTML_HEAD:   word-break: break-all;
+#+HTML_HEAD:   text-align: left;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* -----------------------------------------------------------------------------
+#+HTML_HEAD:  * Citação longa (notas e blocos citados) — NBR 10520
+#+HTML_HEAD:  * Recuo de 4 cm, fonte 10pt, espaçamento simples, sem aspas, justificada.
+#+HTML_HEAD:  * ----------------------------------------------------------------------------- */
+#+HTML_HEAD: blockquote, .quote, .org-quote,
+#+HTML_HEAD: .note, .org-note, div.note {
+#+HTML_HEAD:   background: #FFFFFF;
+#+HTML_HEAD:   border: none;
+#+HTML_HEAD:   border-left: none;
+#+HTML_HEAD:   margin: 12pt 0;
+#+HTML_HEAD:   margin-left: 4cm;
+#+HTML_HEAD:   padding: 0;
+#+HTML_HEAD:   font-size: 10pt;
+#+HTML_HEAD:   line-height: 1.0;
+#+HTML_HEAD:   font-style: normal;
+#+HTML_HEAD:   color: #000000;
+#+HTML_HEAD:   text-align: justify;
+#+HTML_HEAD:   page-break-inside: avoid;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: blockquote p, .note p, .org-note p {
+#+HTML_HEAD:   text-indent: 0;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* -----------------------------------------------------------------------------
+#+HTML_HEAD:  * Tabelas (ABNT — NBR 14724 / IBGE)
+#+HTML_HEAD:  * Sem cores. Bordas simples. Fonte 10pt, espaçamento simples.
+#+HTML_HEAD:  * A legenda (título) deve vir ACIMA da tabela (padrão do Org para #+CAPTION).
+#+HTML_HEAD:  * ----------------------------------------------------------------------------- */
+#+HTML_HEAD: table {
+#+HTML_HEAD:   width: 100%;
+#+HTML_HEAD:   border-collapse: collapse;
+#+HTML_HEAD:   table-layout: fixed;
+#+HTML_HEAD:   margin: 8pt 0;
+#+HTML_HEAD:   font-size: 10pt;
+#+HTML_HEAD:   line-height: 1.0;
+#+HTML_HEAD:   page-break-inside: avoid;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: th {
+#+HTML_HEAD:   background-color: #FFFFFF;
+#+HTML_HEAD:   color: #000000;
+#+HTML_HEAD:   padding: 3pt 4pt;
+#+HTML_HEAD:   text-align: left;
+#+HTML_HEAD:   font-weight: bold;
+#+HTML_HEAD:   border-top: 1px solid #000000;
+#+HTML_HEAD:   border-bottom: 1px solid #000000;
+#+HTML_HEAD:   border-left: none;
+#+HTML_HEAD:   border-right: none;
+#+HTML_HEAD:   overflow-wrap: break-word;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: td {
+#+HTML_HEAD:   padding: 3pt 4pt;
+#+HTML_HEAD:   border: none;
+#+HTML_HEAD:   border-bottom: 1px solid #CCCCCC;
+#+HTML_HEAD:   vertical-align: top;
+#+HTML_HEAD:   text-align: left;
+#+HTML_HEAD:   color: #000000;
+#+HTML_HEAD:   overflow-wrap: break-word;
+#+HTML_HEAD:   word-wrap: break-word;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* Última linha com borda inferior fechando a tabela */
+#+HTML_HEAD: tbody tr:last-child td {
+#+HTML_HEAD:   border-bottom: 1px solid #000000;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: th code, td code {
+#+HTML_HEAD:   background: transparent;
+#+HTML_HEAD:   padding: 0;
+#+HTML_HEAD:   font-size: 9pt;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* -----------------------------------------------------------------------------
+#+HTML_HEAD:  * Figuras — ABNT: legenda ABAIXO da figura, centralizada, 10pt.
+#+HTML_HEAD:  * ----------------------------------------------------------------------------- */
+#+HTML_HEAD: img {
+#+HTML_HEAD:   max-width: 100%;
+#+HTML_HEAD:   height: auto;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: figure, .figure {
+#+HTML_HEAD:   margin: 12pt 0;
+#+HTML_HEAD:   text-align: center;
+#+HTML_HEAD:   page-break-inside: avoid;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: figure img, .figure img {
+#+HTML_HEAD:   width: auto;
+#+HTML_HEAD:   max-width: 100%;
+#+HTML_HEAD:   border: none;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: figcaption, .figure-number {
+#+HTML_HEAD:   font-size: 10pt;
+#+HTML_HEAD:   font-style: normal;
+#+HTML_HEAD:   color: #000000;
+#+HTML_HEAD:   text-align: center;
+#+HTML_HEAD:   margin-top: 2pt;
+#+HTML_HEAD:   line-height: 1.0;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* -----------------------------------------------------------------------------
+#+HTML_HEAD:  * Sumário (NBR 6027)
+#+HTML_HEAD:  * Título "SUMÁRIO" centralizado, sem numeração e sem negrito; demais níveis
+#+HTML_HEAD:  * alinhados à esquerda. Nesta configuração, permanece após o título (capa).
+#+HTML_HEAD:  * ----------------------------------------------------------------------------- */
+#+HTML_HEAD: #table-of-contents {
+#+HTML_HEAD:   margin: 0 0 18pt 0;
+#+HTML_HEAD:   font-size: 12pt;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: #table-of-contents h2 {
+#+HTML_HEAD:   font-size: 12pt;
+#+HTML_HEAD:   font-weight: normal;
+#+HTML_HEAD:   text-align: center;
+#+HTML_HEAD:   margin: 0 0 12pt 0;
+#+HTML_HEAD:   text-transform: uppercase;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: #table-of-contents ul {
+#+HTML_HEAD:   list-style: none;
+#+HTML_HEAD:   padding-left: 0;
+#+HTML_HEAD:   margin: 0;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: #table-of-contents li {
+#+HTML_HEAD:   margin: 0;
+#+HTML_HEAD:   line-height: 1.5;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* -----------------------------------------------------------------------------
+#+HTML_HEAD:  * Cabeçalho de metadados (tabela de identificação do documento, se houver)
+#+HTML_HEAD:  * ----------------------------------------------------------------------------- */
+#+HTML_HEAD: table.meta-table th {
+#+HTML_HEAD:   background-color: #FFFFFF;
+#+HTML_HEAD:   color: #000000;
+#+HTML_HEAD: }
+#+HTML_HEAD: table.meta-table td {
+#+HTML_HEAD:   background-color: #FFFFFF;
+#+HTML_HEAD: }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* -----------------------------------------------------------------------------
+#+HTML_HEAD:  * Controle de quebras na impressão
+#+HTML_HEAD:  * ----------------------------------------------------------------------------- */
+#+HTML_HEAD: h2, h3 { page-break-after: avoid; }
+#+HTML_HEAD: p, li { orphans: 3; widows: 3; }
+#+HTML_HEAD: 
+#+HTML_HEAD: /* -----------------------------------------------------------------------------
+#+HTML_HEAD:  * Tela (visualização; não afeta a impressão)
+#+HTML_HEAD:  * ----------------------------------------------------------------------------- */
+#+HTML_HEAD: @media screen {
+#+HTML_HEAD:   body {
+#+HTML_HEAD:     max-width: 900px;
+#+HTML_HEAD:     margin: 24px auto;
+#+HTML_HEAD:     padding: 0 24px;
+#+HTML_HEAD:   }
+#+HTML_HEAD:   #content { max-width: 100%; }
+#+HTML_HEAD: }
+#+HTML_HEAD: </style>
